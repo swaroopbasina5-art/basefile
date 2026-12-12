@@ -3,4 +3,4 @@
 A runner app for a mall, built around 3 core functions.
 
 ## Status
-Requirements draft 1 written: see REQUIREMENTS.md.
+PRD v1.0 drafted: see PRD.md (built from REQUIREMENTS.md).
