@@ -1,9 +1,10 @@
-# Mall Runner App: Requirements (Draft 1)
+# Mall Runner App: Requirements (Draft 2)
 
 ## What it does
 A shopper orders items from stores inside a mall. A runner (picker) walks through the
-mall, collects the items, and drops them at a **pickup kiosk**. The shopper collects
-the order from the kiosk.
+mall, collects the items, and places them in a locked compartment of a **smart pickup
+rack** at the kiosk. The shopper unlocks that compartment with a one-time password
+(OTP) and collects the order.
 
 The app works out the **best route** for the runner, using a 3D map of the mall and
 the walkways a runner is allowed to use.
@@ -15,7 +16,7 @@ by uploading its layout and settings, not by writing new code.
 
 ---
 
-## The 3 core functions
+## The core functions
 
 ### Function 1: Mall Setup (Layout Module)
 Lets an admin describe the mall once, so the system knows where everything is.
@@ -34,8 +35,8 @@ Turns a shopper's order into a picking job for a runner.
 - Shopper places an order with items from one or more stores.
 - The system assigns the order to an available runner.
 - Runner sees a **pick list**: which store, which items, and in what order.
-- Runner marks each item as picked, and the order as dropped at the kiosk.
-- Shopper is told when the order is ready for collection.
+- Runner marks each item as picked.
+- At the kiosk, the order is handed over to the smart pickup rack (see Function 4).
 
 ### Function 3: Route Calculation & Optimisation (Routing Module)
 Works out the fastest way for the runner to collect everything.
@@ -46,6 +47,37 @@ Works out the fastest way for the runner to collect everything.
   always ending at the pickup kiosk.
 - **Optimisation:** where it helps, combine several orders into one trip (batching).
 - Recalculate the route if a path becomes blocked.
+
+### Function 4: Smart Pickup Rack (IoT Rack Module)
+An internet-connected rack at each kiosk, made up of lockable compartments (slots).
+Every slot is controlled by the system and opened only with the right OTP.
+
+**Slot assignment**
+- When an order is ready, the system assigns it a free slot of the right size.
+- Each rack and slot has a unique tag (ID) linked to its kiosk.
+
+**Runner drop-off**
+- The runner arrives and gets a drop-off OTP on their app (or scans the order).
+- Only the assigned slot unlocks. The runner places the order and closes the door.
+- The slot locks automatically, and the system records the order as "In rack".
+
+**Shopper collection**
+- The shopper gets a collection OTP by SMS or in the app.
+- They enter it on the kiosk screen (or scan a QR code). Only their slot opens.
+- When the door closes, the order is marked "Collected" and the slot becomes free.
+
+**Security and control**
+- Each OTP works only once, for one slot, and expires after a set time.
+- Wrong OTP attempts are limited, then the slot is blocked for a short time.
+- Every open and close is logged: who, which slot, and when.
+- Mall staff can open a slot remotely from an admin screen (for example, if a shopper
+  has a problem).
+- Each slot reports its status live: empty, occupied, door open, or fault.
+
+**Exceptions**
+- Uncollected orders: send reminders, then return the order to the store after a set time.
+- Power or internet failure: the rack needs a backup (for example a battery and a staff
+  master key or override code).
 
 ---
 
@@ -66,3 +98,9 @@ Works out the fastest way for the runner to collect everything.
 7. **Payment:** Is it handled in this app, or by each store?
 8. **First version:** Which device comes first: a phone app for runners, a website for
    shoppers, or both?
+9. **Rack hardware:** Should the rack be bought from a smart-locker supplier, or custom-built
+   (for example with electronic locks and a small controller board)? Buying is usually
+   faster to start with.
+10. **Slot sizes:** How many slots, and what sizes? Are any chilled for food or groceries?
+11. **OTP delivery:** Should OTPs be sent by SMS, inside the app, or both?
+12. **Time limits:** How long can an order stay in the rack before it goes back to the store?
